@@ -221,7 +221,7 @@ cargo clippy --workspace --features scratchy-models/granite-3.1-8b-instruct \
   cargo clippy --workspace --features scratchy-models/granite-3.1-8b-instruct -- -D warnings)
 (cd backends/spyre-hw && SCRATCHY_SKIP_SENDNN_CXX=1 \
   cargo clippy --workspace --features model/granite-3.1-8b-instruct -- -D warnings)
-# ... and the CUDA workspace (backends/cuda), no nvcc; linux-cuda then runs its host and tape tests
+# ... and the CUDA workspace (backends/cuda), no nvcc: CI's linux-cuda job lints it and runs its host and tape tests
 (cd backends/cuda && cargo clippy --workspace --all-targets \
   --features scratchy-models/qwen3.8-27b-text-only,scratchy-quantizations/fp8-dynamic-per-channel \
   -- -D warnings)
