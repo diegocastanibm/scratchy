@@ -182,7 +182,7 @@ stamp weights_done' ;;
 stamp install_start
 export DEBIAN_FRONTEND=noninteractive
 { apt-get update -qq && apt-get install -y -qq python3-venv python3-pip &&
-  python3 -m venv /opt/vllm && /opt/vllm/bin/pip install "vllm==$VLLM_VERSION"; } > /results/install.log 2>&1 || fail install
+  python3 -m venv /opt/vllm && /opt/vllm/bin/pip install $VLLM_PIP; } > /results/install.log 2>&1 || fail install
 export PATH=/opt/vllm/bin:$PATH
 stamp install_done
 stamp weights_start
